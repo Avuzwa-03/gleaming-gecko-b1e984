@@ -1,0 +1,61 @@
+import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+
+
+import '../styles.css'
+
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      {
+        charSet: 'utf-8',
+      },
+      {
+        name: 'viewport',
+        content: 'width=device-width, initial-scale=1',
+      },
+      {
+        title: 'Avuzwa Sidliki | Emerging AI Professional | AI, Automation & Cloud',
+      },
+      {
+        name: 'description',
+        content:
+          'Avuzwa Sidliki is an emerging AI professional bridging business and emerging technology — combining a Real Estate background with hands-on AI, automation, and cloud computing skills through the CAPACITI AI Accelerated Programme.',
+      },
+      {
+        name: 'keywords',
+        content:
+          'Avuzwa Sidliki, AI Professional, AI Intern, AI Automation, Artificial Intelligence, Generative AI, Prompt Engineering, AWS Cloud, Cloud Computing, AI Productivity, AI Solutions, Digital Transformation, PropTech, Real Estate Technology, Cape Town AI Professional',
+      },
+    ],
+    links: [
+      {
+        rel: 'preconnect',
+        href: 'https://fonts.googleapis.com',
+      },
+      {
+        rel: 'preconnect',
+        href: 'https://fonts.gstatic.com',
+        crossOrigin: 'anonymous',
+      },
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
+      },
+    ],
+  }),
+  shellComponent: RootDocument,
+})
+
+function RootDocument({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  )
+}
